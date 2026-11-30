@@ -6,7 +6,8 @@ El ingreso público a Hub IA es **solo con CiDiTuc**. La clave anon de Supabase 
 
 - **Allow new users to sign up: desactivado.** Las cuentas de los vecinos las crea el callback de CiDiTuc con la API de administración (`auth.admin.createUser` en `lib/cidituc-provision.ts`), que sigue andando con el registro cerrado.
 - **Proveedor Google: desactivado.**
-- **Admins:** se crean desde el dashboard (Authentication → Users → Add user) y se les pone el rol con SQL: `update profiles set role = 'admin' where id = '<uuid>';`. Entran por `/login` con mail y contraseña.
+- **Admins:** la forma recomendada es darle el acceso a la cuenta de **Ciudadano Digital** de cada persona del equipo: entra una vez a Hub IA con CiDiTuc (así se crea su cuenta) y otro admin le toca **"Dar acceso de administrador"** en `/admin/users` → su ficha. Después ve "Panel de Administrador" en su menú de usuario. Para una cuenta con mail y contraseña (que entra por `/login`), se crea desde el dashboard (Authentication → Users → Add user) y se le da el acceso igual, o con SQL: `update profiles set role = 'admin' where id = '<uuid>';`.
+- **Protección del rol:** correr `proteger_rol.sql` una vez. Impide que un usuario común se ponga (o se saque) el rol de admin editando su propio perfil; solo lo cambian el panel admin (con la service role) o el SQL Editor.
 
 Para chequearlo: `GET <PROJECT_URL>/auth/v1/settings` con el header `apikey: <ANON_KEY>` tiene que devolver `"disable_signup": true` y `"google": false` dentro de `external`.
 

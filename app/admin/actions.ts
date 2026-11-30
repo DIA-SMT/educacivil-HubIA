@@ -3,8 +3,10 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
+import { createServiceClient } from '@/utils/supabase/service'
 
-async function isAdmin() {
+/** Corta si quien llama no es admin. Devuelve el id del admin que hace la acción. */
+async function isAdmin(): Promise<string> {
     const supabase = await createClient()
     const { data: { user } } = await supabase.auth.getUser()
     if (!user) redirect('/login')
@@ -16,6 +18,7 @@ async function isAdmin() {
         .single()
 
     if (profile?.role !== 'admin') redirect('/')
+    return user.id
 }
 
 /**
@@ -635,4 +638,37 @@ export async function adminUpdateUserProfile(userId: string, formData: FormData)
     revalidatePath(`/admin/users/${userId}`)
     revalidatePath('/admin/users')
     redirect(`/admin/users/${userId}?saved=1`)
+}
+
+/**
+ * Da o quita el acceso al panel de administración. Sirve para cuentas de CiDiTuc
+ * (el vecino o empleado entra con su Ciudadano Digital y ve el panel) y para cuentas
+ * con mail y contraseña. Se hace con la service role porque la base no deja que un
+ * usuario común cambie el rol (ver supabase/proteger_rol.sql).
+ */
+export async function setUserAdminRole(userId: string, makeAdmin: boolean) {
+    const adminId = await isAdmin()
+    const service = createServiceClient()
+
+    if (!makeAdmin) {
+        // Nadie se saca el rol a sí mismo (evita quedarse afuera sin querer)…
+        if (userId === adminId) redirect(`/admin/users/${userId}?error=rol_propio`)
+        // …y siempre tiene que quedar al menos un admin.
+        const { count } = await service.from('profiles').select('id', { count: 'exact', head: true }).eq('role', 'admin')
+        if ((count ?? 0) <= 1) redirect(`/admin/users/${userId}?error=ultimo_admin`)
+    }
+
+    const { error } = await service
+        .from('profiles')
+        .update({ role: makeAdmin ? 'admin' : 'user', updated_at: new Date().toISOString() })
+        .eq('id', userId)
+
+    if (error) {
+        console.error('setUserAdminRole error:', error)
+        redirect(`/admin/users/${userId}?error=save_error`)
+    }
+
+    revalidatePath(`/admin/users/${userId}`)
+    revalidatePath('/admin/users')
+    redirect(`/admin/users/${userId}?saved=${makeAdmin ? 'admin_dado' : 'admin_quitado'}`)
 }
