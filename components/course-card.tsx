@@ -26,7 +26,7 @@ export function CourseCard({ course, featured = false }: CourseCardProps) {
       href={`/courses/${course.slug}`}
       className={cn(
         'group relative flex flex-col rounded-xl border border-border bg-card overflow-hidden',
-        'transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:glow-border',
+        'transition-colors duration-200 hover:border-primary/40',
         featured && 'md:flex-row'
       )}
     >

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, MessagesSquare } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { getGuideMeta } from '@/lib/ai-guides/meta'
 import { cn } from '@/lib/utils'
@@ -14,19 +14,11 @@ export async function AiGuidesGrid() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       {/* Encabezado */}
       <div className="mb-12">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-xl gradient-primary flex items-center justify-center glow-primary">
-            <MessagesSquare className="w-5 h-5 text-primary-foreground" />
-          </div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium">
-            Asistentes ciudadanIA
-          </div>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-bold text-balance mb-3">
-          Charlá con la IA y resolvé cosas de{' '}
-          <span className="neon-text">todos los días</span>
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.08em] text-primary">Asistentes</p>
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance mb-3">
+          Charlá con la IA y resolvé cosas de todos los días
         </h1>
-        <p className="text-muted-foreground max-w-2xl leading-relaxed text-pretty">
+        <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed text-pretty">
           Asistentes de inteligencia artificial pensados para la vida en Tucumán. Cada uno sabe de un tema y te responde
           como alguien de acá: sin vueltas, en criollo y con ganas de dar una mano.
         </p>
@@ -41,16 +33,15 @@ export async function AiGuidesGrid() {
             <Link
               key={guide.id}
               href={`/ai-guides/${guide.slug}`}
-              className="group glass rounded-2xl p-6 flex flex-col gap-4 hover:border-primary/40 transition-all duration-300 hover:-translate-y-1"
+              className="group rounded-2xl border border-border bg-card p-6 flex flex-col gap-4 hover:border-primary/40 transition-colors duration-200"
             >
               <div className="flex items-start justify-between gap-3">
                 <div
                   className={cn(
-                    'w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0 transition-shadow',
+                    'w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0',
                     meta.accent.soft,
                     meta.accent.border,
                     meta.accent.text,
-                    meta.accent.glowOnHover,
                   )}
                 >
                   <Icon className="w-6 h-6" />

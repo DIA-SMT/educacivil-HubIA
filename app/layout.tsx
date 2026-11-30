@@ -1,13 +1,15 @@
 import type { Metadata } from 'next'
-import { Inter, Geist_Mono } from 'next/font/google'
+import { Atkinson_Hyperlegible_Next, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { AuthRedirectHandler } from '@/components/auth/AuthRedirectHandler'
 import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
-const inter = Inter({
+// Atkinson Hyperlegible: diseñada para que se lea bien a cualquier edad y con baja visión.
+const atkinson = Atkinson_Hyperlegible_Next({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-atkinson',
+  display: 'swap',
 })
 const geistMono = Geist_Mono({
   subsets: ['latin'],
@@ -15,10 +17,9 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Hub IA',
+  title: 'Hub IA — Municipalidad de San Miguel de Tucumán',
   description:
-    'Formación ciudadana moderna con cursos, Asistentes ciudadanIA y herramientas interactivas para aprender y crecer.',
-  generator: 'v0.app',
+    'Cursos gratuitos con certificado y asistentes de inteligencia artificial para vecinas y vecinos de San Miguel de Tucumán. Una iniciativa de la Dirección de Inteligencia Artificial.',
   icons: {
     icon: '/logoMuni-sm.png',
   },
@@ -51,7 +52,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.variable} ${geistMono.variable} font-sans antialiased bg-background text-foreground`}>
+      <body className={`${atkinson.variable} ${geistMono.variable} font-sans antialiased bg-background text-foreground`}>
         {/* Oscuro por defecto (la identidad de Hub IA); el modo claro se elige con el botón del navbar y se recuerda. */}
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} storageKey="hubia-tema" disableTransitionOnChange>
           <AuthRedirectHandler />

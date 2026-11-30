@@ -1,72 +1,43 @@
-import { BookOpen, MapPin, Users, Award, PlayCircle, FileText, CheckCircle2, Bot, Play } from 'lucide-react'
+import { SectionHeader } from '@/components/home/section-header'
 
 const steps = [
   {
-    icon: Play,
-    number: '01',
-    title: 'Elige tu curso',
-    description: 'Explora el catálogo por categoría, nivel o interés. Cada curso tiene una descripción completa y un temario detallado.',
+    title: 'Entrás con Ciudadano Digital',
+    text: 'Usás la misma cuenta de los trámites de la Municipalidad. Si todavía no tenés, la creás gratis en Ciudad Digital.',
   },
   {
-    icon: Play,
-    number: '02',
-    title: 'Aprende a tu ritmo',
-    description: 'Accede a videos, materiales descargables y ejercicios prácticos. Marca tu progreso y continúa desde cualquier dispositivo.',
+    title: 'Hacés el curso a tu ritmo',
+    text: 'Mirás los videos cuando puedas, descargás los materiales y respondés las preguntas de cada clase. Tu avance queda guardado.',
   },
   {
-    icon: Bot,
-    number: '03',
-    title: 'Uso de Inteligencia Artificial',
-    description: 'Cada curso incluye Asistentes ciudadanIA con prompts específicos para aplicar lo aprendido usando herramientas como ChatGPT o Claude.',
-  },
-  {
-    icon: Award,
-    number: '04',
-    title: 'Obtén tu certificado',
-    description: 'Al completar el curso, recibe un certificado digital verificable que puedes compartir en LinkedIn y redes sociales.',
+    title: 'Descargás tu certificado',
+    text: 'Al terminar, el certificado sale con tu nombre y un código QR para que cualquiera pueda verificar que es válido.',
   },
 ]
 
 export function MethodologySection() {
   return (
-    <section id="como-funciona" className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            Metodología
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-balance max-w-2xl mx-auto">
-            Aprende, practica y{' '}
-            <span className="neon-text">certifica</span>
-          </h2>
-          <p className="mt-4 text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            Un proceso de aprendizaje diseñado para generar cambio real, no solo conocimiento teórico.
-          </p>
-        </div>
+    <section id="como-funciona" className="border-y border-border bg-muted/40 px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeader eyebrow="Cómo funciona" title="Tres pasos y listo" />
 
-        {/* Steps */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-          {/* Connector line (desktop) */}
-          <div className="hidden lg:block absolute top-10 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-
-          {steps.map((step, idx) => {
-            const Icon = step.icon
-            return (
-              <div key={step.number} className="relative flex flex-col items-center text-center gap-4">
-                {/* Number bubble */}
-                <div className="relative z-10 w-20 h-20 rounded-2xl glass border border-primary/30 flex flex-col items-center justify-center gap-1">
-                  <Icon className="w-6 h-6 text-primary" />
-                  <span className="text-xs font-mono text-muted-foreground">{step.number}</span>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-2">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
-                </div>
-              </div>
-            )
-          })}
-        </div>
+        <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
+          {steps.map((step, i) => (
+            <li key={step.title} className="relative md:pr-6">
+              <span
+                className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-primary text-base font-bold text-primary"
+                aria-hidden="true"
+              >
+                {i + 1}
+              </span>
+              {i < steps.length - 1 && (
+                <span className="absolute left-12 right-0 top-5 hidden h-px bg-border md:block" aria-hidden="true" />
+              )}
+              <h3 className="mt-5 text-xl font-semibold">{step.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{step.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )

@@ -14,7 +14,7 @@ import {
     LogIn,
     RotateCcw,
     Send,
-    Sparkles,
+    MessageCircle,
     Square,
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -91,7 +91,7 @@ function GuideAvatar({ meta, size = 'md', className }: { meta: GuideMeta; size?:
                 meta.accent.text,
                 size === 'sm' && 'h-8 w-8 rounded-lg',
                 size === 'md' && 'h-10 w-10 rounded-xl',
-                size === 'lg' && cn('h-20 w-20 rounded-3xl', meta.accent.glow),
+                size === 'lg' && 'h-20 w-20 rounded-3xl',
                 className,
             )}
         >
@@ -395,7 +395,7 @@ export function AiChatInterface({ guide, allGuides, initialRemaining }: AiChatIn
                                                 'hover:-translate-y-0.5 hover:bg-card hover:text-foreground disabled:pointer-events-none disabled:opacity-50',
                                             )}
                                         >
-                                            <Sparkles className={cn('mt-0.5 h-4 w-4 shrink-0 opacity-70 group-hover:opacity-100', meta.accent.text)} />
+                                            <MessageCircle className={cn('mt-0.5 h-4 w-4 shrink-0', meta.accent.text)} aria-hidden="true" />
                                             <span>{s}</span>
                                         </button>
                                     ))}

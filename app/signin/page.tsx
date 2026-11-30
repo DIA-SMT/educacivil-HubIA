@@ -28,12 +28,11 @@ function SignInForm() {
       <div className="w-full max-w-sm">
         {/* Logo */}
         <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2 mb-6">
-            <span className="font-bold text-2xl tracking-tight">
-              Hub <span className="text-primary neon-text-cyan">IA</span>
-            </span>
+          <Link href="/" className="inline-flex items-center gap-2.5 mb-6" aria-label="Hub IA, inicio">
+            <img src="/logoMuni-sm.png" alt="" width={36} height={36} className="h-9 w-9" />
+            <span className="font-bold text-2xl tracking-tight">Hub IA</span>
           </Link>
-          <h1 className="text-2xl font-bold text-foreground mb-2">Bienvenido/a</h1>
+          <h1 className="text-2xl font-bold text-foreground mb-2">Te damos la bienvenida</h1>
           <p className="text-muted-foreground text-sm">
             Ingresá con Ciudadano Digital para guardar tu progreso
           </p>

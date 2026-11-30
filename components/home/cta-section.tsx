@@ -1,43 +1,32 @@
 import Link from 'next/link'
-import { ArrowRight, Zap, BookOpen } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 export function CtaSection() {
   return (
-    <section className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <div className="relative glass rounded-2xl p-10 sm:p-16 text-center overflow-hidden">
-          {/* Glow bg */}
-          <div
-            className="absolute inset-0 opacity-5"
-            style={{ background: 'radial-gradient(ellipse at center, oklch(0.72 0.2 210), transparent 70%)' }}
-          />
-          <div className="relative z-10 flex flex-col items-center gap-6">
-            <div className="w-14 h-14 rounded-2xl gradient-primary flex items-center justify-center glow-primary">
-              <Zap className="w-7 h-7 text-primary-foreground" />
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold text-balance">
-              Empieza hoy a ser un ciudadano{' '}
-              <span className="neon-text">más informado</span>
-            </h2>
-            <p className="text-muted-foreground max-w-xl leading-relaxed text-pretty">
-              Acceso gratuito a todos los cursos y Asistentes ciudadanIA. Sin registro, sin barreras. Solo aprendizaje ciudadano de calidad.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href="/courses"
-                className="flex items-center gap-2 px-6 py-3 rounded-xl font-semibold bg-primary text-primary-foreground glow-primary hover:opacity-90 transition-opacity"
-              >
-                Explorar cursos
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/ai-guides"
-                className="flex items-center gap-2 px-6 py-3 rounded-xl font-semibold border border-primary/40 text-primary hover:bg-primary/10 transition-colors"
-              >
-                Ver Asistentes ciudadanIA
-              </Link>
-            </div>
-          </div>
+    <section className="px-4 pb-20 sm:px-6 sm:pb-24 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 rounded-2xl bg-primary px-6 py-10 text-primary-foreground sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between">
+        <div className="max-w-2xl">
+          <h2 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+            Arrancá hoy con un curso corto
+          </h2>
+          <p className="mt-3 text-lg leading-relaxed text-primary-foreground/90">
+            Es gratis, a tu ritmo y con certificado de la Municipalidad.
+          </p>
+        </div>
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <Link
+            href="/courses"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-[#0b3d91] transition-colors hover:bg-white/90"
+          >
+            Ver los cursos
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link
+            href="/ai-guides"
+            className="inline-flex items-center justify-center rounded-xl border border-white/50 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
+          >
+            Probar un asistente
+          </Link>
         </div>
       </div>
     </section>

@@ -9,39 +9,34 @@
  * Contrastes pensados para WCAG AA: texto común >= 4.5:1 contra fondo y tarjetas.
  */
 :root {
-  --background: #f5f7fb;
+  /* Neutros cálidos (tipo papel) + el azul y el sol amarillo del logo de la Muni. */
+  --background: #f7f6f2;
   --background-elevated: #ffffff;
-  --foreground: #0b1220;
+  --foreground: #1c1b19;
   --card: #ffffff;
-  --card-foreground: #0b1220;
+  --card-foreground: #1c1b19;
   --popover: #ffffff;
-  --popover-foreground: #0b1220;
+  --popover-foreground: #1c1b19;
   --primary: #0066ff;
   --primary-foreground: #ffffff;
   /* Azul para texto (links, títulos): más oscuro que el de los botones para que se lea sobre fondo claro. */
-  --primary-text: #0058e0;
-  --secondary: #eaf0f7;
-  --secondary-foreground: #0f172a;
-  --muted: #eaf0f7;
-  --muted-foreground: #4f5d73;
-  --accent: #eaf0f7;
-  --accent-foreground: #0f172a;
+  --primary-text: #0055d4;
+  --secondary: #eeece6;
+  --secondary-foreground: #1c1b19;
+  --muted: #eeece6;
+  --muted-foreground: #57534d;
+  --accent: #eeece6;
+  --accent-foreground: #1c1b19;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: #d5dde9;
-  --input: #d5dde9;
+  --border: #dfdcd3;
+  --input: #d6d2c8;
   --ring: #0066ff;
   --radius: 0.75rem;
-  /* Textos "neón" de los títulos: sin resplandor en modo claro. */
-  --neon: #0058e0;
-  --neon-cyan: #0a78b8;
-  --neon-glow: none;
-  --neon-cyan-glow: none;
-  --glow-primary: 0 10px 30px -8px #0066ff59;
-  --glass-border: #0066ff24;
-  --hero-scrim-center: 88%;
-  --hero-scrim-mid: 72%;
-  --hero-scrim-edge: 50%;
+  /* Amarillo del sol del logo: solo como detalle, nunca para texto. */
+  --sun: #f5c400;
+  /* Sombra sobria para tarjetas que se levantan al pasar el mouse. */
+  --shadow-card: 0 1px 2px rgb(28 27 25 / 0.06), 0 8px 24px -12px rgb(28 27 25 / 0.18);
   /* Charts */
   --chart-1: #0066ff;
   --chart-2: #2eb1ff;
@@ -60,38 +55,32 @@
 }
 
 .dark {
-  --background: #020817;
-  --background-elevated: #0d1527;
-  --foreground: #f8fafc;
+  /* Gris carbón neutro en vez del azul noche: más sobrio y menos "pantalla de IA". */
+  --background: #111318;
+  --background-elevated: #181b21;
+  --foreground: #f2f3f5;
   /* Las tarjetas se despegan un poco del fondo para que no se pierdan. */
-  --card: #0a1222;
-  --card-foreground: #f8fafc;
-  --popover: #0d1527;
-  --popover-foreground: #f8fafc;
+  --card: #171a20;
+  --card-foreground: #f2f3f5;
+  --popover: #1c2028;
+  --popover-foreground: #f2f3f5;
   --primary: #0066ff;
   --primary-foreground: #ffffff;
   /* El azul de los botones (#0066ff) no llega a 4.5:1 como texto sobre el fondo oscuro. */
-  --primary-text: #5c9dff;
-  --secondary: #18233a;
-  --secondary-foreground: #f8fafc;
-  --muted: #18233a;
-  --muted-foreground: #aab6c8;
-  --accent: #18233a;
-  --accent-foreground: #f8fafc;
+  --primary-text: #6ba6ff;
+  --secondary: #22262e;
+  --secondary-foreground: #f2f3f5;
+  --muted: #22262e;
+  --muted-foreground: #aeb4be;
+  --accent: #22262e;
+  --accent-foreground: #f2f3f5;
   --destructive: #b91c1c;
   --destructive-foreground: #f8fafc;
-  --border: #26344d;
-  --input: #26344d;
-  --ring: #3d85ff;
-  --neon: #2f7dff;
-  --neon-cyan: #2eb1ff;
-  --neon-glow: 0 0 10px #0066ff80;
-  --neon-cyan-glow: 0 0 10px #2eb1ff80;
-  --glow-primary: 0 0 20px #0066ff59, 0 0 40px #0066ff26;
-  --glass-border: #3d85ff33;
-  --hero-scrim-center: 78%;
-  --hero-scrim-mid: 55%;
-  --hero-scrim-edge: 20%;
+  --border: #2d323b;
+  --input: #353b45;
+  --ring: #4d8eff;
+  --sun: #f5c400;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px -14px rgb(0 0 0 / 0.7);
   --chart-1: #0066ff;
   --chart-2: #2eb1ff;
   --chart-3: #10b981;
@@ -108,8 +97,8 @@
 }
 
 @theme inline {
-  --font-sans: 'Inter', 'Geist', sans-serif;
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -179,62 +168,51 @@
   :root .group:hover .group-hover\:text-primary {
     color: var(--primary-text);
   }
-  .glow-primary {
-    box-shadow: var(--glow-primary);
-  }
-  .glow-cyan {
-    box-shadow: 0 0 20px #2eb1ff59, 0 0 40px #2eb1ff26;
-  }
+  /*
+   * Utilidades heredadas del diseño anterior (neón, resplandores, vidrio y degradés).
+   * Se mantienen los nombres para no tocar cada componente, pero ahora son sobrias:
+   * color plano, sin brillos ni desenfoques.
+   */
+  .glow-primary,
+  .glow-cyan,
   .glow-border {
-    box-shadow: inset 0 0 0 1px #0066ff66, 0 0 15px #0066ff26;
+    box-shadow: none;
   }
-  .glass {
-    background: color-mix(in srgb, var(--card) 80%, transparent);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid var(--glass-border);
-  }
+  .glass,
   .glass-strong {
-    background: color-mix(in srgb, var(--card) 90%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border);
+    background: var(--card);
+    border: 1px solid var(--border);
   }
-  .neon-text {
-    color: var(--neon);
-    text-shadow: var(--neon-glow);
-  }
+  .neon-text,
   .neon-text-cyan {
-    color: var(--neon-cyan);
-    text-shadow: var(--neon-cyan-glow);
+    color: var(--primary-text);
+    text-shadow: none;
   }
   .gradient-primary {
-    background: linear-gradient(135deg, #0066ff, #2eb1ff);
+    background: var(--primary);
   }
-  /* Velo de la portada sobre la escena 3D: tapa más en el centro, donde va el texto. */
-  .hero-scrim {
-    background: radial-gradient(
-      ellipse 70% 62% at 50% 46%,
-      color-mix(in srgb, var(--background) var(--hero-scrim-center), transparent) 0%,
-      color-mix(in srgb, var(--background) var(--hero-scrim-mid), transparent) 60%,
-      color-mix(in srgb, var(--background) var(--hero-scrim-edge), transparent) 100%
-    );
+  .shadow-card {
+    box-shadow: var(--shadow-card);
   }
-}
-
-@keyframes spotlight {
-  0% {
-    opacity: 0;
-    transform: translate(-72%, -62%) scale(0.5);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -40%) scale(1);
+  /* Rayita amarilla (el sol del logo) para marcar una palabra o un título, sin brillo. */
+  .marca-sol {
+    background-image: linear-gradient(var(--sun), var(--sun));
+    background-size: 100% 0.18em;
+    background-position: 0 92%;
+    background-repeat: no-repeat;
+    padding-bottom: 0.04em;
   }
 }
 
-@theme inline {
-  --animate-spotlight: spotlight 2s ease forwards;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @media print {

@@ -81,15 +81,12 @@ export function CourseCatalog({ courses }: Props) {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       {/* Page Header */}
       <div className="mb-10">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-          Catálogo
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-bold text-balance mb-2">
-          Todos los{' '}
-          <span className="neon-text">cursos</span>
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.08em] text-primary">Cursos</p>
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-balance mb-3">
+          Todos los cursos
         </h1>
-        <p className="text-muted-foreground leading-relaxed">
-          {courses.length} cursos de formación ciudadana. Aprende a tu ritmo, sin registro.
+        <p className="text-lg text-muted-foreground leading-relaxed">
+          {courses.length} cursos gratuitos con certificado. Aprendé a tu ritmo, desde el celular o la compu.
         </p>
       </div>
 
