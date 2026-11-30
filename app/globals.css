@@ -35,6 +35,10 @@
   --radius: 0.75rem;
   /* Amarillo del sol del logo: solo como detalle, nunca para texto. */
   --sun: #f5c400;
+  /* Velo de la portada sobre el robot 3D: más denso en el centro, donde va el texto. */
+  --hero-scrim-center: 88%;
+  --hero-scrim-mid: 72%;
+  --hero-scrim-edge: 50%;
   /* Sombra sobria para tarjetas que se levantan al pasar el mouse. */
   --shadow-card: 0 1px 2px rgb(28 27 25 / 0.06), 0 8px 24px -12px rgb(28 27 25 / 0.18);
   /* Charts */
@@ -80,6 +84,9 @@
   --input: #353b45;
   --ring: #4d8eff;
   --sun: #f5c400;
+  --hero-scrim-center: 78%;
+  --hero-scrim-mid: 55%;
+  --hero-scrim-edge: 20%;
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px -14px rgb(0 0 0 / 0.7);
   --chart-1: #0066ff;
   --chart-2: #2eb1ff;
@@ -194,6 +201,15 @@
   .shadow-card {
     box-shadow: var(--shadow-card);
   }
+  /* Velo de la portada sobre el robot 3D: tapa más en el centro, donde va el texto. */
+  .hero-scrim {
+    background: radial-gradient(
+      ellipse 70% 62% at 50% 46%,
+      color-mix(in srgb, var(--background) var(--hero-scrim-center), transparent) 0%,
+      color-mix(in srgb, var(--background) var(--hero-scrim-mid), transparent) 60%,
+      color-mix(in srgb, var(--background) var(--hero-scrim-edge), transparent) 100%
+    );
+  }
   /* Rayita amarilla (el sol del logo) para marcar una palabra o un título, sin brillo. */
   .marca-sol {
     background-image: linear-gradient(var(--sun), var(--sun));
@@ -213,6 +229,22 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Haz de luz del fondo de la portada (componente Spotlight). */
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -40%) scale(1);
+  }
+}
+
+@theme inline {
+  --animate-spotlight: spotlight 2s ease forwards;
 }
 
 @media print {
