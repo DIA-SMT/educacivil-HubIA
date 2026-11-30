@@ -20,12 +20,15 @@ export default function HomePage() {
       <Navbar />
       <main className="flex-1">
         <HeroSection />
-        <BenefitsSection />
-        <FeaturedCourses />
-        <AssistantsSection />
-        <MethodologySection />
-        <FaqSection />
-        <CtaSection />
+        {/* Debajo del hero: cielo de estrellas sutil en oscuro, puntitos en claro (ver .fondo-estrellas) */}
+        <div className="fondo-estrellas">
+          <BenefitsSection />
+          <FeaturedCourses />
+          <AssistantsSection />
+          <MethodologySection />
+          <FaqSection />
+          <CtaSection />
+        </div>
       </main>
       <Footer />
     </div>
