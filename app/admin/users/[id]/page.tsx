@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { createClient } from '@/utils/supabase/server'
+import { createServiceClient } from '@/utils/supabase/service'
 import { adminUpdateUserProfile, setUserAdminRole } from '@/app/admin/actions'
 import { AlertTriangle, CheckCircle2, Shield, ShieldOff } from 'lucide-react'
 
@@ -41,7 +42,10 @@ export default async function AdminEditUserPage({ params, searchParams }: Props)
     const { data: { user: me } } = await supabase.auth.getUser()
     const isSelf = me?.id === user.id
     const isAdminUser = user.role === 'admin'
-    const esCuentaCidituc = (user.email ?? '').endsWith('@cidituc.local')
+    // El perfil guarda el mail real que manda Ciudad Digital; el de la cuenta de acceso
+    // es el interno (cidituc-<id>@…). Para saber cómo entra, se mira la cuenta de acceso.
+    const { data: cuenta } = await createServiceClient().auth.admin.getUserById(user.id)
+    const esCuentaCidituc = (cuenta?.user?.email ?? '').startsWith('cidituc-')
 
     const updateWithId = adminUpdateUserProfile.bind(null, id)
     const toggleAdmin = setUserAdminRole.bind(null, id, !isAdminUser)
