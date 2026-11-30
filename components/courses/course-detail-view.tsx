@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import {
   Clock, Users, Star, BarChart3, BookOpen, ChevronDown,
-  ChevronRight, Play, Download, FileText, Link2, Zap, ArrowLeft, Trophy
+  ChevronRight, Play, Download, FileText, Link2, MessagesSquare, ArrowLeft, Trophy
 } from 'lucide-react'
 import type { Course, Lesson } from '@/data/courses'
 import { cn } from '@/lib/utils'
@@ -316,15 +316,12 @@ export function CourseDetailView({ course, relatedGuide }: CourseDetailViewProps
 
           {/* Related AI Guide */}
           {relatedGuide && (
-            <div className="glass rounded-2xl p-5 border border-primary/20 flex flex-col gap-3 relative overflow-hidden group/guide">
-              <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 blur-xl rounded-full" />
-              <div className="flex items-center gap-2 relative">
-                <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 group-hover/guide:scale-110 transition-transform">
-                  <Zap className="w-4 h-4 text-primary fill-primary/20" />
-                </div>
-                <span className="text-sm font-bold tracking-tight">ciudadanIA</span>
+            <div className="rounded-2xl p-5 border border-border bg-card flex flex-col gap-3 group/guide">
+              <div className="flex items-center gap-2">
+                <MessagesSquare className="w-5 h-5 text-primary" aria-hidden="true" />
+                <span className="text-sm font-semibold">Asistente relacionado</span>
               </div>
-              <p className="text-[11px] text-muted-foreground leading-relaxed font-medium">{relatedGuide.title}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{relatedGuide.title}</p>
               <Link
                 href={`/ai-guides/${relatedGuide.slug}`}
                 className="text-xs text-primary font-bold hover:gap-2 transition-all flex items-center gap-1 mt-1 group-hover/guide:underline underline-offset-4"

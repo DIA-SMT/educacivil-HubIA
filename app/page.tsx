@@ -3,6 +3,7 @@ import { Footer } from '@/components/footer'
 import { HeroSection } from '@/components/home/hero-section'
 import { BenefitsSection } from '@/components/home/benefits-section'
 import { FeaturedCourses } from '@/components/home/featured-courses'
+import { AssistantsSection } from '@/components/home/assistants-section'
 import { MethodologySection } from '@/components/home/methodology-section'
 import { FaqSection } from '@/components/home/faq-section'
 import { CtaSection } from '@/components/home/cta-section'
@@ -21,6 +22,7 @@ export default function HomePage() {
         <HeroSection />
         <BenefitsSection />
         <FeaturedCourses />
+        <AssistantsSection />
         <MethodologySection />
         <FaqSection />
         <CtaSection />

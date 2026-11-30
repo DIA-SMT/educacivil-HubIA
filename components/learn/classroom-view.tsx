@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import {
   Play, CheckCircle2, Lock, ChevronDown, Download,
-  FileText, Link2, Zap, ArrowLeft, BookOpen, X, Loader2, Clock,
+  FileText, Link2, MessagesSquare, ArrowLeft, BookOpen, X, Loader2, Clock,
   Maximize, Volume2, VolumeX, Pause
 } from 'lucide-react'
 import type { Course, Lesson } from '@/data/courses'
@@ -836,10 +836,8 @@ function Classroom({ course, relatedGuide, initialFeedback = [] }: ClassroomView
               <div className="text-sm text-muted-foreground leading-relaxed">
                 <p>{currentLesson.description}</p>
                 {relatedGuide && (
-                  <div className="mt-6 glass rounded-xl p-4 flex items-start gap-3 border border-primary/20">
-                    <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                      <Zap className="w-4 h-4 text-primary" />
-                    </div>
+                  <div className="mt-6 rounded-xl p-4 flex items-start gap-3 border border-border bg-card">
+                    <MessagesSquare className="w-5 h-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
                       <p className="font-semibold text-foreground text-sm mb-1">Asistente ciudadanIA relacionado</p>
                       <p className="text-xs text-muted-foreground mb-2">{relatedGuide.title}</p>

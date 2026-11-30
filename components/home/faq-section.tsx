@@ -1,80 +1,75 @@
 'use client'
 
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { SectionHeader } from '@/components/home/section-header'
 
 const faqs = [
   {
-    q: '¿Necesito conocimientos previos para empezar?',
-    a: 'No. La mayoría de nuestros cursos tienen niveles desde principiante. Cada curso indica el nivel requerido en su descripción para que puedas elegir el más adecuado para ti.',
+    q: '¿Tiene algún costo?',
+    a: 'No. Los cursos, los certificados y los asistentes son gratuitos. Es una iniciativa de la Dirección de Inteligencia Artificial de la Municipalidad de San Miguel de Tucumán.',
   },
   {
-    q: '¿Necesito crear una cuenta para acceder?',
-    a: 'En esta etapa la plataforma funciona en modo público. Puedes explorar todos los cursos y Asistentes ciudadanIA sin registro. Próximamente habilitaremos cuentas para guardar certificados y progreso en la nube.',
+    q: '¿Cómo ingreso?',
+    a: 'Con tu cuenta de Ciudadano Digital, la misma que usás para los trámites de la Muni. Si todavía no tenés, la creás en Ciudad Digital y después entrás a Hub IA con esos datos.',
   },
   {
-    q: '¿Cómo se guarda mi progreso?',
-    a: 'Tu avance en los cursos se guarda automáticamente en tu navegador (localStorage). Esto significa que si cambias de dispositivo, el progreso no se transfiere por ahora. Pronto tendremos sincronización en la nube.',
+    q: '¿Necesito saber de tecnología?',
+    a: 'No. Los cursos arrancan desde cero y explican todo con ejemplos de la vida diaria. Cada curso indica su nivel para que elijas por dónde empezar.',
+  },
+  {
+    q: '¿Se guarda mi avance?',
+    a: 'Sí. Tu progreso queda guardado en tu cuenta, así que podés empezar en la compu y seguir desde el celular.',
+  },
+  {
+    q: '¿Qué validez tiene el certificado?',
+    a: 'Lo emite la plataforma de la Municipalidad con tu nombre y DNI, y certifica que completaste el curso. Trae un código QR para que cualquiera pueda verificarlo en línea.',
   },
   {
     q: '¿Qué son los Asistentes ciudadanIA?',
-    a: 'Son recursos paso a paso diseñados para que aproveches herramientas como ChatGPT o Claude en tareas ciudadanas reales (como analizar un presupuesto o reportar un problema), sin necesidad de tener experiencia técnica.',
-  },
-  {
-    q: '¿Los certificados son reconocidos oficialmente?',
-    a: 'Actualmente los certificados son educativos y sirven para validar tu aprendizaje personal. Estamos trabajando en alianzas con instituciones para que los certificados tengan reconocimiento formal.',
-  },
-  {
-    q: '¿Cómo puedo contribuir o proponer un curso?',
-    a: 'Puedes contactarnos desde la sección de contacto. Estamos abiertos a colaboraciones con expertos, organizaciones civiles y universidades que quieran publicar contenido en la plataforma.',
+    a: 'Son chats con inteligencia artificial que te orientan sobre un tema: tus derechos, estafas digitales, gastos de la casa o cocina. Pueden equivocarse, así que para trámites y reclamos te derivan a Migue o a Ciudad Digital. Nunca compartas claves ni datos bancarios.',
   },
 ]
 
 export function FaqSection() {
   const [open, setOpen] = useState<number | null>(0)
+  const baseId = useId()
 
   return (
-    <section className="py-24 px-4 sm:px-6 lg:px-8 bg-secondary/20">
-      <div className="max-w-3xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            FAQ
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-balance">
-            Preguntas{' '}
-            <span className="neon-text-cyan">frecuentes</span>
-          </h2>
-        </div>
+    <section className="px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <div className="mx-auto max-w-3xl">
+        <SectionHeader eyebrow="Preguntas frecuentes" title="Lo que más nos consultan" align="center" />
 
-        {/* Accordion */}
-        <div className="flex flex-col gap-2">
-          {faqs.map((faq, idx) => (
-            <div
-              key={idx}
-              className={cn(
-                'rounded-xl border transition-all duration-200',
-                open === idx ? 'border-primary/40 bg-primary/5' : 'border-border bg-card'
-              )}
-            >
-              <button
-                className="w-full flex items-center justify-between gap-4 p-5 text-left"
-                onClick={() => setOpen(open === idx ? null : idx)}
-                aria-expanded={open === idx}
-              >
-                <span className="font-medium text-foreground text-sm sm:text-base">{faq.q}</span>
-                <ChevronDown
-                  className={cn('w-5 h-5 text-muted-foreground shrink-0 transition-transform duration-200', open === idx && 'rotate-180 text-primary')}
-                />
-              </button>
-              {open === idx && (
-                <div className="px-5 pb-5 text-sm text-muted-foreground leading-relaxed">
-                  {faq.a}
-                </div>
-              )}
-            </div>
-          ))}
+        <div className="divide-y divide-border rounded-2xl border border-border bg-card">
+          {faqs.map((faq, idx) => {
+            const isOpen = open === idx
+            const panelId = `${baseId}-panel-${idx}`
+            return (
+              <div key={faq.q}>
+                <h3>
+                  <button
+                    type="button"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6"
+                    onClick={() => setOpen(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                  >
+                    <span className="text-base font-semibold text-foreground">{faq.q}</span>
+                    <ChevronDown
+                      className={cn('h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-200', isOpen && 'rotate-180')}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </h3>
+                {isOpen && (
+                  <div id={panelId} className="px-5 pb-5 leading-relaxed text-muted-foreground sm:px-6">
+                    {faq.a}
+                  </div>
+                )}
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>

@@ -1,75 +1,56 @@
-import { Shield, Zap, Globe, Award, Users, Brain } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, GraduationCap, MessagesSquare, ShieldCheck } from 'lucide-react'
+import { SectionHeader } from '@/components/home/section-header'
 
-const benefits = [
+const items = [
   {
-    icon: Brain,
-    title: 'Asistentes de IA',
-    description: 'Asistentes ciudadanIA prácticos con prompts listos para usar en ChatGPT, Claude y otras herramientas de IA aplicadas a la ciudadanía.',
+    icon: GraduationCap,
+    title: 'Cursos con certificado',
+    text: 'Videos cortos, materiales para descargar y preguntas para repasar. Cuando terminás, descargás un certificado de la Municipalidad con un código QR para verificarlo.',
+    href: '/courses',
+    cta: 'Ver los cursos',
   },
   {
-    icon: Shield,
-    title: 'Contenido verificado',
-    description: 'Cursos desarrollados con expertos en derecho, ciencias políticas y gobernanza pública de universidades reconocidas.',
+    icon: MessagesSquare,
+    title: 'Asistentes para el día a día',
+    text: 'Chats con inteligencia artificial que te orientan sobre tus derechos, revisan mensajes sospechosos, te explican las boletas o te ayudan a cocinar con lo que hay.',
+    href: '/ai-guides',
+    cta: 'Conocer los asistentes',
   },
   {
-    icon: Globe,
-    title: 'Impacto real',
-    description: 'Herramientas y plantillas prácticas para participar en consultas públicas, solicitar información y organizarse.',
-  },
-  {
-    icon: Zap,
-    title: 'Progreso a tu ritmo',
-    description: 'Aprende cuando quieras, marca lecciones completadas y retoma exactamente donde lo dejaste.',
-  },
-  {
-    icon: Award,
-    title: 'Certificación',
-    description: 'Obtén certificados verificables al completar cursos. Próximamente con emisión en blockchain.',
-  },
-  {
-    icon: Users,
-    title: 'Comunidad activa',
-    description: 'Conecta con otros ciudadanos, comparte experiencias y construye redes de participación ciudadana.',
+    icon: ShieldCheck,
+    title: 'Con tu cuenta de Ciudadano Digital',
+    text: 'Entrás con la misma cuenta que usás para los trámites de la Muni. Tu avance queda guardado y podés seguir desde el celular o la compu.',
+    href: '/signin',
+    cta: 'Ingresar',
   },
 ]
 
 export function BenefitsSection() {
   return (
-    <section className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            Acceso al ciudadano
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-bold text-balance max-w-2xl mx-auto">
-            Inteligencia Artificial al{' '}
-            <span className="neon-text">alcance de todos</span>
-          </h2>
-          <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-pretty leading-relaxed">
-            Hub IA acerca conocimiento, herramientas y asistentes de inteligencia artificial a toda la comunidad.
-          </p>
-        </div>
+    <section className="px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeader
+          eyebrow="Qué vas a encontrar"
+          title="Herramientas simples para aprovechar la IA"
+          description="Pensadas para vecinas y vecinos de San Miguel de Tucumán, sin conocimientos previos."
+        />
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {benefits.map((benefit) => {
-            const Icon = benefit.icon
-            return (
-              <div
-                key={benefit.title}
-                className="glass rounded-xl p-6 flex flex-col gap-4 hover:border-primary/30 transition-all duration-300 group"
+        <div className="grid gap-6 md:grid-cols-3">
+          {items.map(({ icon: Icon, title, text, href, cta }) => (
+            <article key={title} className="flex flex-col rounded-2xl border border-border bg-card p-6 sm:p-7">
+              <Icon className="h-7 w-7 text-primary" strokeWidth={1.75} aria-hidden="true" />
+              <h3 className="mt-5 text-xl font-semibold">{title}</h3>
+              <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{text}</p>
+              <Link
+                href={href}
+                className="mt-6 inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline"
               >
-                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <Icon className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-2">{benefit.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{benefit.description}</p>
-                </div>
-              </div>
-            )
-          })}
+                {cta}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </article>
+          ))}
         </div>
       </div>
     </section>

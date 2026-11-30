@@ -1,104 +1,81 @@
 import Link from 'next/link'
-import { Github, Twitter, Youtube } from 'lucide-react'
+import Image from 'next/image'
+import { ExternalLink } from 'lucide-react'
+import { CIUDAD_DIGITAL_URL, MIGUE_TELEGRAM_URL } from '@/lib/ai-guides/canales'
+
+const plataforma = [
+  { href: '/courses', label: 'Cursos' },
+  { href: '/ai-guides', label: 'Asistentes ciudadanIA' },
+  { href: '/#como-funciona', label: 'Cómo funciona' },
+  { href: '/profile', label: 'Mi perfil y certificados' },
+]
+
+const municipalidad = [
+  { href: CIUDAD_DIGITAL_URL, label: 'Ciudad Digital' },
+  { href: MIGUE_TELEGRAM_URL, label: 'Migue, el asistente de la Muni' },
+]
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-background mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Brand */}
-          <div className="md:col-span-1">
-            <Link href="/" className="flex flex-col items-start gap-3 mb-4">
-              <span className="font-bold text-xl tracking-tight">
-                Hub <span className="text-primary">IA</span>
-              </span>
+    <footer className="border-t border-border bg-card">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
+            <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Hub IA, inicio">
+              <Image src="/logoMuni-sm.png" alt="" width={36} height={36} className="h-9 w-9" />
+              <span className="text-xl font-bold tracking-tight">Hub IA</span>
             </Link>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Plataforma de formación ciudadana digital. Aprende, participa y transforma tu comunidad.
+            <p className="mt-4 max-w-sm leading-relaxed text-muted-foreground">
+              Cursos y asistentes de inteligencia artificial para vecinas y vecinos de San Miguel de Tucumán. Una
+              iniciativa de la Dirección de Inteligencia Artificial de la Municipalidad.
             </p>
-            <div className="flex gap-3 mt-4">
-              <a href="#" aria-label="Twitter" className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary transition-colors">
-                <Twitter className="w-4 h-4" />
-              </a>
-              <a href="#" aria-label="YouTube" className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary transition-colors">
-                <Youtube className="w-4 h-4" />
-              </a>
-              <a href="#" aria-label="GitHub" className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary transition-colors">
-                <Github className="w-4 h-4" />
-              </a>
-            </div>
           </div>
 
-          {/* Plataforma */}
-          <div>
-            <h3 className="font-semibold text-sm text-foreground mb-4">Plataforma</h3>
-            <ul className="space-y-2">
-              {[
-                { href: '/courses', label: 'Catálogo de cursos' },
-                { href: '/ai-guides', label: 'Asistentes ciudadanIA' },
-                { href: '/#como-funciona', label: 'Cómo funciona' },
-                { href: '/#metodologia', label: 'Metodología' },
-              ].map((link) => (
+          <nav aria-label="Plataforma">
+            <h3 className="text-sm font-semibold">Plataforma</h3>
+            <ul className="mt-4 space-y-3">
+              {plataforma.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  <Link href={link.href} className="text-muted-foreground transition-colors hover:text-foreground">
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Categorías */}
-          <div>
-            <h3 className="font-semibold text-sm text-foreground mb-4">Categorías</h3>
-            <ul className="space-y-2">
-              {[
-                'Democracia',
-                'Derechos Humanos',
-                'Transparencia',
-                'Gobernanza Digital',
-                'Ética Pública',
-              ].map((cat) => (
-                <li key={cat}>
-                  <Link
-                    href={`/courses?category=${encodeURIComponent(cat)}`}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors"
+          <nav aria-label="Municipalidad">
+            <h3 className="text-sm font-semibold">Trámites y consultas</h3>
+            <ul className="mt-4 space-y-3">
+              {municipalidad.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    {cat}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Legal */}
-          <div>
-            <h3 className="font-semibold text-sm text-foreground mb-4">Legal & Info</h3>
-            <ul className="space-y-2">
-              {[
-                { href: '#terminos', label: 'Términos de uso' },
-                { href: '#privacidad', label: 'Privacidad' },
-                { href: '#accesibilidad', label: 'Accesibilidad' },
-                { href: '#contacto', label: 'Contacto' },
-              ].map((link) => (
-                <li key={link.href}>
-                  <a href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
                     {link.label}
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span className="sr-only">(se abre en otra pestaña)</span>
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-xs text-muted-foreground">
-            &copy; {new Date().getFullYear()} Hub IA. Todos los derechos reservados.
+        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-muted-foreground">
+            © {new Date().getFullYear()} Municipalidad de San Miguel de Tucumán · Dirección de Inteligencia Artificial
           </p>
-          <p className="text-xs text-muted-foreground">
-            {/* TODO: Add certification badge when backend is ready */}
-            Plataforma educativa de código abierto
-          </p>
+          <Image
+            src="/DireccionIAlogo.png"
+            alt="Dirección de Inteligencia Artificial"
+            width={526}
+            height={220}
+            className="h-8 w-auto opacity-90 dark:opacity-80"
+          />
         </div>
       </div>
     </footer>

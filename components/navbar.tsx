@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { Menu, X, BookOpen } from 'lucide-react'
@@ -21,9 +22,11 @@ export function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 glass-strong border-b border-border">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <span className="font-bold md:text-xl tracking-tight text-foreground transition-all duration-300 ml-1">
-            Hub <span className="text-primary neon-text-cyan">IA</span>
+        <Link href="/" className="flex items-center gap-2.5" aria-label="Hub IA, inicio">
+          <Image src="/logoMuni-sm.png" alt="" width={32} height={32} className="h-8 w-8" priority />
+          <span className="flex flex-col leading-none">
+            <span className="text-lg font-bold tracking-tight text-foreground">Hub IA</span>
+            <span className="hidden text-[11px] text-muted-foreground lg:block mt-1">Municipalidad de San Miguel de Tucumán</span>
           </span>
         </Link>
 
